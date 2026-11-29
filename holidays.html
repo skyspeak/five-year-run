@@ -70,6 +70,17 @@ section > h2{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.02;mar
 .bingo .txt{display:flex;flex-direction:column;gap:16px}
 .bingo h2{margin:0}
 
+.gyp{display:flex;flex-direction:column;gap:14px}
+.gyp h2{margin-bottom:0!important}
+.gyp .lede{font-size:18px;max-width:62ch;color:var(--ink)}
+.earn{color:#4FD199} .pay{color:#FF8494}
+.gyp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+@media (max-width:640px){.gyp-grid{grid-template-columns:1fr}}
+.gcard{display:flex;flex-direction:column;gap:8px;background:#0F1A19;border:2px solid #22413A;border-radius:18px;padding:22px;text-decoration:none;transition:border-color .12s}
+.gcard:hover{border-color:#4FD199}
+.gcard strong{font-family:Georgia,'Newsreader',serif;font-size:24px;line-height:1.15}
+.gcard span:not(.kick):not(.go-link){color:var(--muted);font-size:16px}
+.go-link{color:#4FD199;font-weight:600;margin-top:auto}
 .cta{background:var(--panel);border-radius:24px;padding:36px 28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .cta h2{font-size:clamp(30px,5vw,44px);font-weight:800;margin:0}
 footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
@@ -116,6 +127,26 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14px;color:va
       <div class="ask"><q>Which year of your twenties was the best, and why?</q><button class="copy" type="button">Copy</button></div>
       <div class="ask"><q>What did you worry about that turned out fine?</q><button class="copy" type="button">Copy</button></div>
       <div class="ask"><q>If you could redo your own five years, what would you change?</q><button class="copy" type="button">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="gyp">
+    <p class="kick">Then find the real thing</p>
+    <h2>"A gap year? Who's paying for that?"</h2>
+    <p class="lede">Often, the program is. Our sister project, Gap Year Platform, tracks gap years and post-grad paths by which way the money flows: <b class="earn">232 pay you</b> and <b class="pay">93 charge you</b>, some up to $75,000. Nothing listed pays to be there. <span class="muted">(Counts as of Nov 29, 2026.)</span></p>
+    <div class="gyp-grid">
+      <a class="gcard" href="https://gyp-psi.vercel.app/programs?ref=hol-1000">
+        <span class="kick">Graduating</span>
+        <strong>Deadlines don't take a break</strong>
+        <span>Fulbright Austria Teaching Assistantship closes Jan 15. Carnegie's Gaither Junior Fellows, Jan 16. Both pay.</span>
+        <span class="go-link">See what's closing →</span>
+      </a>
+      <a class="gcard" href="https://gyp-psi.vercel.app/deferral-letter?ref=hol-1000">
+        <span class="kick">Still in high school</span>
+        <strong>Deferred, or admitted and not ready?</strong>
+        <span>A free deferral letter template, with what admissions offices usually want to see in the plan.</span>
+        <span class="go-link">Get the template →</span>
+      </a>
     </div>
   </section>
 

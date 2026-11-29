@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>1000 Lives holiday creatives</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Geist:wght@400;500;600&display=swap">
 <style>
 /* Source for the campaign's ad images. Render one creative per #hash with render.sh. */
 :root{
@@ -70,6 +70,54 @@ h1,h2{font-family:var(--f-display);font-weight:800;letter-spacing:-0.02em;line-h
 /* og */
 #og h1{font-size:92px;margin-top:40px;max-width:1000px}
 #og .sub{font-family:var(--f-display);font-weight:700;font-size:40px;color:var(--go);margin-top:20px}
+
+/* Gap Year Platform creatives use that site's own palette and type. */
+.gyp{--board:oklch(0.165 0.013 175);--board-2:oklch(0.225 0.016 175);--ink:oklch(0.952 0.006 170);--muted:oklch(0.72 0.015 172);--track:oklch(0.32 0.016 175);
+  --earn:oklch(0.74 0.15 158);--pay:oklch(0.72 0.16 15);--primary:oklch(0.76 0.12 165);font-family:'Geist',system-ui,sans-serif}
+.gyp .brand{font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:32px}
+.gyp .bullet{background:var(--primary);color:oklch(0.19 0.03 168);font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:20px}
+.gyp h1,.gyp h2{font-family:'Newsreader',Georgia,serif;font-weight:600;letter-spacing:-0.01em;line-height:1.02}
+.gyp .url{font-family:'Geist Mono','DM Mono',monospace}
+.earn{color:var(--earn)} .payc{color:var(--pay)}
+#g1 h1{font-size:118px;margin-top:110px}
+#g1 .big{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:88px;line-height:1.02;margin-top:64px}
+#g1 .sm{font-size:30px;color:var(--muted);margin-top:28px;max-width:860px;line-height:1.35}
+#g2 h1{font-size:104px;margin-top:64px}
+#g2 .lede{font-size:34px;color:var(--muted);margin-top:26px;line-height:1.35}
+#g2 table{margin-top:56px;width:100%;border-collapse:collapse;font-size:38px}
+#g2 th{font-family:'Geist',sans-serif;font-weight:500;font-size:24px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;text-align:right;padding:0 0 18px}
+#g2 th:first-child{text-align:left}
+#g2 td{padding:26px 0;border-top:2px solid var(--track);text-align:right;font-family:'Geist',sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+#g2 td:first-child{text-align:left;font-weight:500}
+#g2 tr.flip td:first-child::after{content:" ←";color:var(--pay)}
+#g2 .note{font-size:28px;color:var(--muted);margin-top:36px;line-height:1.35}
+#g3 h1{font-size:96px;margin-top:64px}
+#g3 .dl{margin-top:48px;display:flex;flex-direction:column;gap:22px}
+#g3 .row{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;background:var(--board-2);border-radius:24px;padding:28px 32px}
+#g3 .date{display:flex;flex-direction:column;align-items:center;border:2px solid var(--track);border-radius:16px;padding:12px 0}
+#g3 .date b{font-size:26px;color:var(--muted);letter-spacing:.1em}
+#g3 .date span{font-family:'Newsreader',Georgia,serif;font-size:72px;font-weight:600;line-height:1}
+#g3 .row h3{font-family:'Geist',sans-serif;font-size:38px;font-weight:600;line-height:1.15;margin:0}
+#g3 .row p{font-size:26px;color:var(--muted);margin-top:8px}
+#g3 .tag{display:inline-block;font-size:22px;font-weight:600;color:var(--earn);border:2px solid var(--earn);border-radius:999px;padding:2px 14px;margin-top:10px}
+#g3 .cta{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:60px;margin-top:44px;line-height:1.05}
+#j1{padding:0;flex-direction:row!important}
+#j1 .half{flex:1;padding:88px 64px;display:flex;flex-direction:column}
+#j1 .half.l{background:#121A2B}
+#j1 .half.r{background:oklch(0.165 0.013 175);border-left:4px solid #0B1019}
+#j1 .step{font-family:'DM Mono',monospace;font-size:24px;letter-spacing:.12em;color:#A0ACC2}
+#j1 h2{font-size:92px;margin-top:40px}
+#j1 .viz{margin-top:48px;display:flex;flex-direction:column;gap:16px}
+#j1 .viz i{display:block;height:14px;border-radius:7px}
+#j1 .chip{display:flex;align-items:center;gap:16px;font-family:'Geist',sans-serif;font-size:26px;color:oklch(0.952 0.006 170)}
+#j1 .chip b{font-family:'Newsreader',Georgia,serif;font-size:40px;font-weight:600;min-width:118px}
+#j1 .chip span.t{font-size:20px;font-weight:600;color:var(--earn);border:2px solid var(--earn);border-radius:999px;padding:1px 10px;margin-left:auto}
+#j1 .l h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:.98}
+#j1 .r h2{font-family:'Newsreader',Georgia,serif;font-weight:600;line-height:1.02}
+#j1 p.d{font-size:30px;line-height:1.35;margin-top:30px;color:#A0ACC2}
+#j1 .u{margin-top:auto;font-family:'DM Mono',monospace;font-size:28px}
+#j1 .top{position:absolute;left:0;right:0;top:0;text-align:center;padding-top:36px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;color:#EEF2F8}
+#j1 .half{padding-top:150px}
 </style>
 
 <!-- c1: the hook -->
@@ -146,6 +194,74 @@ h1,h2{font-family:var(--f-display);font-weight:800;letter-spacing:-0.02em;line-h
   <div class="brand"><span class="bullet">1K</span>1000 Lives</div>
   <h1>So… what's next? Run it 1,000 times before they ask once.</h1>
   <p class="sub">Free. No sign-up. Two minutes.</p>
+</section>
+
+
+<!-- g1: the parent objection -->
+<section class="c feed gyp" id="g1">
+  <div class="brand"><span class="bullet">GY</span>Gap Year Platform</div>
+  <h1>"A gap year?<br>Who's paying for that?"</h1>
+  <p class="big"><span class="earn">232 of them pay you.</span><br><span class="payc">93 charge, some up to $75,000.</span></p>
+  <p class="sm">Stipends, wages and education awards: conservation corps, AmeriCorps, teaching abroad. Nothing listed pays us to be there.</p>
+  <div class="foot"><span class="url">gyp-psi.vercel.app</span><span class="small">Catalog counts, Nov 29 2026</span></div>
+</section>
+
+<!-- g2: say the table -->
+<section class="c story gyp" id="g2">
+  <div class="brand"><span class="bullet">GY</span>Gap Year Platform</div>
+  <h1>Before anyone says no to a gap year</h1>
+  <p class="lede">Programs in our catalog, by who pays whom.</p>
+  <table>
+    <thead><tr><th>Category</th><th class="earn">Pay you</th><th class="payc">Charge you</th></tr></thead>
+    <tbody>
+      <tr><td>Paid work</td><td class="earn">61</td><td class="payc">1</td></tr>
+      <tr><td>Conservation</td><td class="earn">40</td><td class="payc">8</td></tr>
+      <tr><td>Service</td><td class="earn">34</td><td class="payc">11</td></tr>
+      <tr><td>Teaching abroad</td><td class="earn">29</td><td class="payc">5</td></tr>
+      <tr class="flip"><td>Travel and study</td><td class="earn">32</td><td class="payc">47</td></tr>
+      <tr class="flip"><td>Outdoor</td><td class="earn">4</td><td class="payc">15</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Two honest exceptions, marked ←: in travel and outdoor programs, charging is the norm. Everywhere else, most programs pay.</p>
+  <div class="foot"><span class="url">gyp-psi.vercel.app</span><span class="small">Counts as of Nov 29 2026</span></div>
+</section>
+
+<!-- g3: deadlines don't take a break -->
+<section class="c feed gyp" id="g3">
+  <div class="brand"><span class="bullet">GY</span>Gap Year Platform</div>
+  <h1>You're home for break. Deadlines aren't.</h1>
+  <div class="dl">
+    <div class="row"><div class="date"><b>JAN</b><span>15</span></div><div><h3>Fulbright Austria Teaching Assistantship</h3><p>A year teaching English in Austrian schools</p><span class="tag">Pays you</span></div></div>
+    <div class="row"><div class="date"><b>JAN</b><span>16</span></div><div><h3>Carnegie Gaither Junior Fellows</h3><p>Paid research year in Washington, through your college</p><span class="tag">Pays you</span></div></div>
+  </div>
+  <p class="cta">Get an email <span class="earn">before they close.</span></p>
+  <div class="foot"><span class="url">gyp-psi.vercel.app</span><span class="small">Dates from the catalog, Nov 29 2026</span></div>
+</section>
+
+<!-- j1: the two answers, together -->
+<section class="c feed" id="j1">
+  <div class="top">Two answers to "So… what's next?"</div>
+  <div class="half l">
+    <span class="step">1 · EXPLORE</span>
+    <h2>Run it 1,000 times.</h2>
+    <p class="d">Simulate your next five years across jobs, gap years and master's degrees. See what worked for someone like you.</p>
+    <div class="viz" aria-hidden="true">
+      <i style="width:100%;background:linear-gradient(90deg,#5B8CFF 0 46%,#F4B53A 46% 66%,#A97CFF 66%)"></i>
+      <i style="width:82%;background:linear-gradient(90deg,#F4B53A 0 25%,#5B8CFF 25%)"></i>
+      <i style="width:92%;background:linear-gradient(90deg,#A97CFF 0 40%,#5B8CFF 40%)"></i>
+    </div>
+    <span class="u" style="color:#FF6A47">1000-lives.vercel.app</span>
+  </div>
+  <div class="half r gyp">
+    <span class="step">2 · ACT</span>
+    <h2>Then find the ones that pay you.</h2>
+    <p class="d">232 gap years and post-grad paths that pay a stipend or wage, with every deadline tracked.</p>
+    <div class="viz">
+      <div class="chip"><b>Jan 15</b>Fulbright Austria<span class="t">Pays</span></div>
+      <div class="chip"><b>Jan 16</b>Carnegie Gaither<span class="t">Pays</span></div>
+    </div>
+    <span class="u" style="color:var(--earn)">gyp-psi.vercel.app</span>
+  </div>
 </section>
 
 <script>
