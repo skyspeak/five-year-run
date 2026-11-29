@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
-<meta name="description" content="A free simulation tool for seeing what's possible. Five Year Run simulates 1,000 versions of your next five years across first jobs, gap years, master's degrees and cities, shows what it found, then lets you play the most promising lives yourself.">
-<meta property="og:title" content="Five Year Run">
+<meta name="description" content="A free simulation tool for seeing what's possible. 1000 Lives simulates 1,000 versions of your next five years across first jobs, gap years, master's degrees and cities, shows what it found, then lets you play the most promising lives yourself.">
+<meta property="og:title" content="1000 Lives">
 <meta property="og:description" content="We ran 1,000 versions of your next five years. Here's what we found.">
 <meta name="theme-color" content="#121A2B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E2492F'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-weight='800' font-size='13' text-anchor='middle' fill='white'%3E5Y%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E2492F'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-weight='800' font-size='13' text-anchor='middle' fill='white'%3E1K%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Five Year Run</title>
+<title>1000 Lives</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -834,7 +834,7 @@ function aiPrompt(s){
  const route=s.history.map(h=>`Y${h.year} ${PATHS[h.id].name} in ${cityById(h.city).name}`).join('; ');
  const recent=s.log.slice(-6).map(l=>`- Y${l.year} "${l.title}": chose "${l.choice}". ${l.out}`).join('\n')||'- none yet';
  const used=[...s.aiTitles,...s.log.map(l=>l.title)].slice(-14).join(' | ')||'none';
- return `You write one event card for "Five Year Run", a life-simulator game for young people choosing between a first job, a gap year and a master's degree. Players use it to figure out what they actually want.
+ return `You write one event card for "1000 Lives", a life-simulator game for young people choosing between a first job, a gap year and a master's degree. Players use it to figure out what they actually want.
 
 PLAYER
 Name: ${pr.name}, age ${s.age}. Where they started: ${STAGES[pr.stage].label}. Studied: ${FIELDS[pr.field]}. Started with ${DEBTS[pr.debt].amt?'$'+DEBTS[pr.debt].amt+'k':'no'} student debt.
@@ -1041,7 +1041,7 @@ function takePrompt(pr,sim){
  const moves=sim.byOpen.map((g,i)=>`${i+1}. ${PATHS[g.k].name} [id ${g.k}] (${g.n} lives): avg Joy ${Math.round(g.joy)}, median savings ${fmtK(g.cash).replace('−','-')}, burnout ${g.burn}%, avg Clarity ${Math.round(g.clar)}, ended happy ${g.happy}%`).join('\n');
  const cities=sim.byCity.map(g=>`${cityById(g.k).name} [${g.k}]: avg Joy ${Math.round(g.joy)}, median savings ${fmtK(g.cash).replace('−','-')}, burnout ${g.burn}%`).join('\n');
  const reps=sim.reps.map(r=>`${r.label}: ${r.l.stops.map(x=>`${PATHS[x.id].name} in ${cityById(x.city).name}`).join(' → ')} (Joy ${Math.round(r.l.f.joy)}, savings ${fmtK(r.l.f.cash).replace('−','-')})`).join('\n');
- return `You are helping a young person who doesn't know what they want to do next. A life-simulator game, "Five Year Run", just ran 1,000 versions of their next five years. Read the results and tell them what to try first.
+ return `You are helping a young person who doesn't know what they want to do next. A life-simulator game, "1000 Lives", just ran 1,000 versions of their next five years. Read the results and tell them what to try first.
 
 THE PERSON
 ${pr.name}, ${STAGES[pr.stage].label.toLowerCase()}, age ${STAGES[pr.stage].age}, studied ${FIELDS[pr.field]}, ${DEBTS[pr.debt].amt?'$'+DEBTS[pr.debt].amt+'k':'no'} student debt. Says they value most: ${pr.values.map(v=>VALUES[v]).join(' and ')}.
@@ -1115,7 +1115,7 @@ function storyPrompt(s){
   return `Year ${h.year} (age ${STAGES[pr.stage].age+h.year-1}): ${PATHS[h.id].name} as ${h.role} in ${cityById(h.city).name}. Joy ${h.joy>=0?'+':''}${h.joy??0}, Energy ${h.energy>=0?'+':''}${h.energy??0}, money ${h.net>=0?'+':''}${fmtK(h.net??0).replace('−','-')} for the year.\n${evs}`;
  }).join('\n');
  const badges=ACH.filter(x=>x.test(s)).map(x=>x.name).join(', ')||'none';
- return `Write a short, personal story of five years in someone's life, from the game "Five Year Run". The player is a young person who doesn't know yet what they want, and they just played through these years to find out.
+ return `Write a short, personal story of five years in someone's life, from the game "1000 Lives". The player is a young person who doesn't know yet what they want, and they just played through these years to find out.
 
 PLAYER
 ${pr.name}, started at age ${STAGES[pr.stage].age} (${STAGES[pr.stage].label.toLowerCase()}), studied ${FIELDS[pr.field]}, started with ${DEBTS[pr.debt].amt?'$'+DEBTS[pr.debt].amt+'k':'no'} student debt.
@@ -1205,7 +1205,7 @@ const ACT={
  async aiTest(){
   const out=()=>document.getElementById('aitest');
   AI.test='Testing…';if(out())out().textContent=AI.test;
-  try{const r=await aiText('This is a connection test from the game "Five Year Run". Reply with exactly: OK',{quick:true,maxTokens:20});AI.test=`Working. ${aiWho()} replied: ${r.text.trim().slice(0,40)}`}
+  try{const r=await aiText('This is a connection test from the game "1000 Lives". Reply with exactly: OK',{quick:true,maxTokens:20});AI.test=`Working. ${aiWho()} replied: ${r.text.trim().slice(0,40)}`}
   catch(e){AI.test=aiErrText(e)}
   if(out())out().textContent=AI.test;
  },
@@ -1268,7 +1268,7 @@ function deltaChips(d){return `<div class="deltas">${Object.entries(d).map(([k,v
 
 function vTitle(){
  const lives=loadLives();
- return `<header class="top"><div class="brand"><span class="bullet">5Y</span>Five Year Run</div><button class="linkbtn" data-act="aiOpen">AI settings</button></header>
+ return `<header class="top"><div class="brand"><span class="bullet">1K</span>1000 Lives</div><button class="linkbtn" data-act="aiOpen">AI settings</button></header>
  <section class="hero"><p class="kicker">A free simulation tool for people at a fork in the road</p>
   <h1>Don't know what you want? <span>We'll run your next five years 1,000 times.</span></h1>
   <p class="lede">Answer four questions. We simulate 1,000 versions of you across 20 first moves and 11 cities: jobs, gap years and master's degrees. Then we show you what we found: what made you happiest, what paid best, what burned you out. Then you play the lives that look interesting.</p>
@@ -1288,7 +1288,7 @@ function vSetup(){
  const d=state.draft;
  const chips=(k,obj)=>Object.entries(obj).map(([v,l])=>`<button type="button" class="chip" data-act="setDraft" data-k="${k}" data-v="${v}" aria-pressed="${d[k]===v}">${typeof l==='string'?l:l.label}</button>`).join('');
  const vals=Object.entries(VALUES).map(([v,l])=>`<button type="button" class="chip" data-act="setDraft" data-k="values" data-v="${v}" aria-pressed="${d.values.includes(v)}">${l}</button>`).join('');
- return `<header class="top"><div class="brand"><span class="bullet">5Y</span>Five Year Run</div><button class="linkbtn" data-act="home">Back</button></header>
+ return `<header class="top"><div class="brand"><span class="bullet">1K</span>1000 Lives</div><button class="linkbtn" data-act="home">Back</button></header>
  <div class="stage"><p class="kicker">Step 1 of 4</p><h2>Who's playing?</h2></div>
  <form class="form" id="setup" onsubmit="return false">
   <div class="field"><label for="nm">Your name</label><input class="input" id="nm" value="${esc(d.name)}" maxlength="24" autocomplete="off"></div>
@@ -1399,7 +1399,7 @@ function vEnding(){
  const tries=[TRY[top[0]],TRY[top[1]],s.stats.clarity<60?['Play another life with the opposite opening move.','The point is not to pick right on the first try. It is to learn what you react to.']:['Write the one-year version of this life on a single page.','Your clarity is high. Turn it into a plan you could start next month.']];
  const stats=[['Savings',fmtK(s.stats.cash)],...STATS.map(([k,l])=>[l,Math.round(s.stats[k])])];
  const city=Object.entries(s.history.reduce((m,h)=>(m[h.city]=(m[h.city]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0][0];
- return `<header class="top"><div class="brand"><span class="bullet">5Y</span>Five Year Run</div><button class="linkbtn" data-act="home">Home</button></header>
+ return `<header class="top"><div class="brand"><span class="bullet">1K</span>1000 Lives</div><button class="linkbtn" data-act="home">Home</button></header>
  <section class="verdict"><p class="kicker">${esc(s.profile.name)} · age ${s.age} · five years later · mostly in ${cityById(city).name}</p><h2>${a.name}</h2><p class="lede">${a.line}</p></section>
  <section class="panel"><h3 class="h-sm">Your route</h3>${routeSVG([{name:s.profile.name,sub:a.name,stops:s.history}])}${legend}</section>
  ${vVsSims(s)}
@@ -1426,7 +1426,7 @@ function vMultiverse(lives){
 
 function vSimming(){
  const s=state;
- return `<header class="top"><div class="brand"><span class="bullet">5Y</span>Five Year Run</div></header>
+ return `<header class="top"><div class="brand"><span class="bullet">1K</span>1000 Lives</div></header>
  <section class="stage simrun"><p class="kicker">Simulating ${esc(s.profile.name)}</p><h2>Running your next five years <span class="mono" id="simcount">${s.done.toLocaleString()}</span> of 1,000 times</h2>
   <div class="simtrack" role="progressbar" aria-label="Simulations run" aria-valuemin="0" aria-valuemax="1000"><i id="simbar" style="width:${s.done/10}%"></i></div>
   <p class="mono muted simpeek" id="simpeek">${s.peek?esc(peekLine(s.peek,s.done)):'Setting up the board…'}</p>
@@ -1455,7 +1455,7 @@ function vResults(){
  const cities=sim.byCity.map(g=>{const c=cityById(g.k);return `<tr><td><span class="mono">${c.id}</span> ${c.name}</td><td class="num">${g.n}</td><td class="barcell"><span class="hbar"><i class="neutral" style="width:${g.joy}%"></i></span><span class="mono">${Math.round(g.joy)}</span></td><td class="num">${fmtK(g.cash)}</td><td class="num">${g.burn}%</td></tr>`}).join('');
  const reps=sim.reps.map(r=>({name:r.label,sub:`Joy ${Math.round(r.l.f.joy)} · ${fmtK(r.l.f.cash)}`,stops:r.l.stops}));
  const repBtns=sim.reps.map(r=>`<button class="btn ghost" data-act="playOpen" data-id="${r.l.open}" data-city="${r.l.openCity}">Play the ${r.label.toLowerCase().replace(' life','')} start: ${PATHS[r.l.open].name} in ${cityById(r.l.openCity).name}</button>`).join('');
- return `<header class="top"><div class="brand"><span class="bullet">5Y</span>Five Year Run</div><button class="linkbtn" data-act="toSetup">Change my answers</button></header>
+ return `<header class="top"><div class="brand"><span class="bullet">1K</span>1000 Lives</div><button class="linkbtn" data-act="toSetup">Change my answers</button></header>
  <section class="verdict"><p class="kicker">${esc(pr.name)} · ${STAGES[pr.stage].label.toLowerCase()} · ${FIELDS[pr.field]} · values ${pr.values.map(v=>VALUES[v]).join(' + ')}</p>
   <h2 class="found">We ran 1,000 versions of your next five years. <span>Here's what we found.</span></h2>
   <p class="lede">Every simulated ${esc(pr.name)} started from where you are now, picked a random first move and city, and made choices leaning toward ${pr.values.map(v=>VALUES[v]).join(' and ')}, the way you said you would. This is a free tool for seeing what's possible, built on estimated numbers. It can't predict your actual life.</p></section>

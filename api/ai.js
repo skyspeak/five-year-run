@@ -48,7 +48,7 @@ export default async function handler(req) {
     return json({ error: 'bad_json' }, 400);
   }
   const prompt = typeof body?.prompt === 'string' ? body.prompt : '';
-  if (!prompt || prompt.length > MAX_PROMPT_CHARS || !prompt.includes('"Five Year Run"')) {
+  if (!prompt || prompt.length > MAX_PROMPT_CHARS || !['"1000 Lives"', '"Five Year Run"'].some((name) => prompt.includes(name))) {
     return json({ error: 'bad_prompt' }, 400);
   }
 

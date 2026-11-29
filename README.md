@@ -1,4 +1,6 @@
-# Five Year Run
+# 1000 Lives
+
+(Formerly Five Year Run. The repo keeps its old name.)
 
 Live at https://1000-lives.vercel.app
 
