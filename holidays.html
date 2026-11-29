@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>So… what's next? | 1000 Lives</title>
+<meta name="description" content="Home for the holidays? Run your next five years 1,000 times before anyone asks. A free simulation tool for seeing what's possible after school. No sign-up.">
+<meta property="og:title" content="So… what's next? Run it 1,000 times before they ask once.">
+<meta property="og:description" content="A free simulation tool for seeing what's possible after school. No sign-up, about two minutes.">
+<meta property="og:image" content="https://1000-lives.vercel.app/campaign/images/og-holidays.png">
+<meta property="og:url" content="https://1000-lives.vercel.app/holidays">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E2492F'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-weight='800' font-size='13' text-anchor='middle' fill='white'%3E1K%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one dark column like the ads. Hook, three steps for dinner, questions to ask back, the bingo card. */
+:root{
+  --bg:#121A2B; --panel:#1B2539; --ink:#EEF2F8; --muted:#A0ACC2; --rule:#2A3550;
+  --go:#FF6A47; --on-go:#160B07; --job:#5B8CFF; --gap:#F4B53A; --study:#A97CFF;
+  --f-display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;
+  --f-body:'Instrument Sans','Helvetica Neue',system-ui,sans-serif;
+  --f-mono:'DM Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:24px 56px;display:flex;flex-direction:column;gap:72px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-0.02em;text-wrap:balance}
+p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:19px;text-decoration:none}
+.bullet{width:36px;height:36px;border-radius:50%;background:var(--go);color:var(--on-go);display:grid;place-items:center;font-size:13px}
+.kick{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:15px 22px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid transparent;transition:transform .12s ease}
+.btn.go{background:var(--go);color:var(--on-go)}
+.btn.go:hover{transform:translateY(-1px)}
+.btn.ghost{border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.muted{color:var(--muted)}
+
+.hero{display:flex;flex-direction:column;gap:22px;padding-top:24px}
+.hero h1{font-size:clamp(64px,13vw,150px);font-weight:800;line-height:.9}
+.hero h1 span{color:var(--go)}
+.hero .line{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4.4vw,42px);line-height:1.08;max-width:22ch}
+.hero .lede{font-size:18px;max-width:58ch;color:var(--muted)}
+.lines{display:flex;flex-direction:column;gap:10px;max-width:520px}
+.lines i{display:block;height:8px;border-radius:4px}
+
+section > h2{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.02;margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.steps li{list-style:none;background:var(--panel);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.steps ol{margin:0;padding:0;display:contents}
+.steps b{font-family:var(--f-mono);font-size:13px;color:var(--go);letter-spacing:.08em}
+.steps h3{font-size:22px}
+.steps p{color:var(--muted);font-size:16px}
+
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.asks{grid-template-columns:1fr}}
+.ask{border:2px solid var(--rule);border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.ask q{font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1.2;quotes:"“" "”"}
+.copy{flex:none;background:none;border:1px solid var(--rule);color:var(--muted);border-radius:8px;padding:6px 10px;font:500 13px var(--f-mono);cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+
+.bingo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media (max-width:760px){.bingo{grid-template-columns:1fr}}
+.bingo img{width:100%;max-width:420px;border-radius:18px;border:1px solid var(--rule);display:block}
+.bingo .txt{display:flex;flex-direction:column;gap:16px}
+.bingo h2{margin:0}
+
+.cta{background:var(--panel);border-radius:24px;padding:36px 28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.cta h2{font-size:clamp(30px,5vw,44px);font-weight:800;margin:0}
+footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="bullet">1K</span>1000 Lives</a>
+    <a class="kick" href="/">Open the simulator</a>
+  </header>
+
+  <section class="hero">
+    <p class="kick">Home for the holidays</p>
+    <h1>So<span>…</span><br>what's next?</h1>
+    <p class="line">Run it 1,000 times before they ask once.</p>
+    <p class="lede">Answer four questions. We simulate 1,000 versions of your next five years across first jobs, gap years, master's degrees and 11 cities. Then we show you what we found: what made you happiest, what paid best, and what burned you out. Free, no sign-up, about two minutes.</p>
+    <div class="row">
+      <a class="btn go" href="/?ref=holidays">Run my 1,000 lives</a>
+      <a class="btn ghost" href="#dinner">How to use it at dinner</a>
+    </div>
+    <div class="lines" aria-hidden="true">
+      <i style="background:linear-gradient(90deg,var(--job) 0 46%,var(--gap) 46% 66%,var(--study) 66%)"></i>
+      <i style="width:84%;background:linear-gradient(90deg,var(--gap) 0 25%,var(--job) 25%)"></i>
+      <i style="width:92%;background:linear-gradient(90deg,var(--study) 0 40%,var(--job) 40%)"></i>
+    </div>
+  </section>
+
+  <section id="dinner">
+    <h2>Get through The Question in three steps</h2>
+    <ol class="steps">
+      <li><b>ON THE WAY HOME</b><h3>Run your 1,000 lives</h3><p>On the train, the plane or the drive (if you're not the one driving). Two minutes, no account.</p></li>
+      <li><b>BEFORE DINNER</b><h3>Screenshot what we found</h3><p>Your happiest first move, your biggest burnout risk, and three lives worth trying.</p></li>
+      <li><b>AT THE TABLE</b><h3>Show it, then ask them back</h3><p>"Here's what I'm looking at." Then turn it around with one of the questions below.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Questions to ask them back</h2>
+    <div class="asks">
+      <div class="ask"><q>What did you want to be at my age?</q><button class="copy" type="button">Copy</button></div>
+      <div class="ask"><q>What's a job you almost took?</q><button class="copy" type="button">Copy</button></div>
+      <div class="ask"><q>What do you wish someone had told you at 22?</q><button class="copy" type="button">Copy</button></div>
+      <div class="ask"><q>Which year of your twenties was the best, and why?</q><button class="copy" type="button">Copy</button></div>
+      <div class="ask"><q>What did you worry about that turned out fine?</q><button class="copy" type="button">Copy</button></div>
+      <div class="ask"><q>If you could redo your own five years, what would you change?</q><button class="copy" type="button">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="bingo">
+    <img src="/campaign/images/story-dinner-bingo.png" alt="Holiday dinner bingo card with squares like 'So what's the plan?', 'Have you thought about law school?' and a free space reading 'I ran 1,000 simulations.'" width="1080" height="1920" loading="lazy">
+    <div class="txt">
+      <h2>Holiday dinner bingo</h2>
+      <p class="muted">Send it to the group chat before everyone heads home. First to get a full row wins the last slice of whatever's for dessert.</p>
+      <div class="row"><a class="btn ghost" href="/campaign/images/story-dinner-bingo.png" download="holiday-dinner-bingo.png">Save the bingo card</a></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Have something to show them by dessert.</h2>
+    <p class="muted">1,000 simulated lives, the moves that worked best for someone like you, and three you can play through yourself.</p>
+    <a class="btn go" href="/?ref=holidays">Run my 1,000 lives</a>
+  </section>
+
+  <footer>
+    <p><strong>1000 Lives is a free simulation tool</strong> for seeing what's possible after school. It runs on estimated numbers. It can't predict your actual life and isn't professional advice.</p>
+    <p><a href="/">1000-lives.vercel.app</a></p>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.previousElementSibling.textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied'}
+  catch(e){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+  setTimeout(()=>b.textContent='Copy',1600);
+}));
+</script>
+</html>

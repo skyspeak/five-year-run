@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>1000 Lives holiday creatives</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Source for the campaign's ad images. Render one creative per #hash with render.sh. */
+:root{
+  --board:#121A2B; --board-2:#1B2539; --ink:#EEF2F8; --muted:#93A0B8; --track:#2A3550;
+  --go:#FF6A47; --job:#5B8CFF; --gap:#F4B53A; --study:#A97CFF; --paper:#ECEFF4; --paper-ink:#101828;
+  --f-display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;
+  --f-body:'Instrument Sans','Helvetica Neue',system-ui,sans-serif;
+  --f-mono:'DM Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--board);color:var(--ink);font-family:var(--f-body);overflow:hidden}
+.c{display:none;position:relative;overflow:hidden;background:var(--board);padding:88px}
+.c.on{display:flex;flex-direction:column}
+.feed{width:1080px;height:1350px}
+.story{width:1080px;height:1920px;padding:120px 88px}
+.og{width:1200px;height:630px;padding:64px 72px}
+.brand{display:flex;align-items:center;gap:18px;font-family:var(--f-display);font-weight:800;font-size:34px}
+.bullet{width:58px;height:58px;border-radius:50%;background:var(--go);color:var(--board);display:grid;place-items:center;font-size:22px}
+.kick{font-family:var(--f-mono);font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:var(--f-display);font-weight:800;letter-spacing:-0.02em;line-height:.95}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.url{font-family:var(--f-mono);font-size:34px;color:var(--ink)}
+.free{font-family:var(--f-mono);font-size:24px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.go{color:var(--go)}
+.small{font-size:22px;color:var(--muted)}
+
+/* c1 */
+#c1 h1{font-size:200px;margin-top:96px}
+#c1 h1 .dots{color:var(--go)}
+#c1 .sub{font-family:var(--f-display);font-weight:700;font-size:68px;line-height:1.05;margin-top:48px;max-width:880px}
+#c1 .lines{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+#c1 .lines i{display:block;height:16px;border-radius:8px}
+
+/* c2 */
+#c2 h1{font-size:92px;margin-top:48px}
+#c2 canvas{margin-top:32px;width:904px;height:560px}
+#c2 .found{font-family:var(--f-display);font-weight:800;font-size:84px;color:var(--go);margin-top:20px;line-height:1}
+
+/* c3 bingo */
+#c3 h1{font-size:120px;margin-top:64px}
+#c3 .grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#c3 .sq{aspect-ratio:1;background:var(--board-2);border:3px solid var(--track);border-radius:22px;padding:26px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-display);font-weight:700;font-size:34px;line-height:1.12;min-width:0;overflow-wrap:break-word}
+#c3 .sq.fs{background:var(--go);border-color:var(--go);color:var(--board);font-size:36px;flex-direction:column;gap:10px}
+#c3 .sq.fs b{font-family:var(--f-mono);font-size:24px;letter-spacing:.1em}
+#c3 .tag{font-family:var(--f-display);font-weight:700;font-size:64px;margin-top:64px;margin-bottom:40px;line-height:1.05}
+
+/* c4 routes */
+#c4 h1{font-size:112px;margin-top:56px}
+#c4 svg{margin-top:56px;width:904px;height:auto}
+#c4 .q{font-family:var(--f-display);font-weight:800;font-size:76px;margin-top:40px;line-height:1}
+
+/* c5 results */
+#c5 h1{font-size:126px;margin-top:64px}
+#c5 .phone{margin:64px auto 0;width:760px;background:var(--paper);color:var(--paper-ink);border-radius:56px;padding:56px 44px;display:flex;flex-direction:column;gap:26px;border:14px solid #05080F}
+#c5 .phone .k{font-family:var(--f-mono);font-size:20px;letter-spacing:.1em;color:#5B6578;text-transform:uppercase}
+#c5 .phone h2{font-size:58px;line-height:1}
+#c5 .phone h2 span{color:#E2492F}
+#c5 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#c5 .tiles div{background:var(--board);color:var(--ink);border-radius:22px;padding:24px}
+#c5 .tiles b{display:block;font-family:var(--f-mono);font-weight:500;font-size:60px}
+#c5 .tiles span{font-size:22px;color:var(--muted)}
+#c5 .ex{font-size:20px;color:#5B6578}
+#c5 .ask{font-family:var(--f-display);font-weight:700;font-size:62px;margin-top:64px;line-height:1.05}
+
+/* og */
+#og h1{font-size:92px;margin-top:40px;max-width:1000px}
+#og .sub{font-family:var(--f-display);font-weight:700;font-size:40px;color:var(--go);margin-top:20px}
+</style>
+
+<!-- c1: the hook -->
+<section class="c feed" id="c1">
+  <div class="brand"><span class="bullet">1K</span>1000 Lives</div>
+  <h1>So<span class="dots">…</span><br>what's next?</h1>
+  <p class="sub">Run it 1,000 times before they ask once.</p>
+  <div class="lines">
+    <i style="width:92%;background:linear-gradient(90deg,var(--job) 0 46%,var(--gap) 46% 66%,var(--study) 66%)"></i>
+    <i style="width:78%;background:linear-gradient(90deg,var(--gap) 0 25%,var(--job) 25%)"></i>
+    <i style="width:86%;background:linear-gradient(90deg,var(--study) 0 40%,var(--job) 40%)"></i>
+  </div>
+  <div class="foot"><span class="url">1000-lives.vercel.app</span><span class="free">Free · no sign-up</span></div>
+</section>
+
+<!-- c2: the proof -->
+<section class="c feed" id="c2">
+  <div class="brand"><span class="bullet">1K</span>1000 Lives</div>
+  <h1>We ran 1,000 versions of your next five years.</h1>
+  <canvas id="scatter" width="1808" height="1120"></canvas>
+  <p class="found">Here's what we found.</p>
+  <div class="foot"><span class="url">1000-lives.vercel.app</span><span class="small">Illustration. Each dot is one simulated life.</span></div>
+</section>
+
+<!-- c3: holiday dinner bingo -->
+<section class="c story" id="c3">
+  <div class="brand"><span class="bullet">1K</span>1000 Lives</div>
+  <h1>Holiday dinner bingo</h1>
+  <div class="grid">
+    <div class="sq">"So what's the plan?"</div>
+    <div class="sq">"Have you thought about law school?"</div>
+    <div class="sq">"Your cousin just got promoted"</div>
+    <div class="sq">"Is that a real job?"</div>
+    <div class="sq fs"><b>FREE SPACE</b>"I ran 1,000 simulations."</div>
+    <div class="sq">"A gap year? Doing what?"</div>
+    <div class="sq">"Are you moving back home?"</div>
+    <div class="sq">"When I was your age…"</div>
+    <div class="sq">"Have you tried LinkedIn?"</div>
+  </div>
+  <p class="tag">Bring evidence to dinner.<br><span class="go">Run your 1,000 lives first.</span></p>
+  <div class="foot"><span class="url">1000-lives.vercel.app</span><span class="free">Free · no sign-up</span></div>
+</section>
+
+<!-- c4: three lives -->
+<section class="c feed" id="c4">
+  <div class="brand"><span class="bullet">1K</span>1000 Lives</div>
+  <h1>Three of your next 1,000 lives.</h1>
+  <svg id="routes" viewBox="0 0 904 520" role="img" aria-label="Three example five-year routes"></svg>
+  <p class="q">Which one do you<br><span class="go">play first?</span></p>
+  <div class="foot"><span class="url">1000-lives.vercel.app</span><span class="small">Example routes.</span></div>
+</section>
+
+<!-- c5: show them what you found -->
+<section class="c story" id="c5">
+  <div class="brand"><span class="bullet">1K</span>1000 Lives</div>
+  <h1>Don't defend. <span class="go">Show them.</span></h1>
+  <div class="phone">
+    <span class="k">Your 1,000 simulations</span>
+    <h2>Here's what <span>we found.</span></h2>
+    <div class="tiles">
+      <div><b>64%</b><span>ended happy</span></div>
+      <div><b>6%</b><span>burned out</span></div>
+      <div><b>#1</b><span>first move: teaching abroad</span></div>
+      <div><b>73</b><span>clarity, out of 100</span></div>
+    </div>
+    <span class="ex">Example results. Yours depend on your answers.</span>
+  </div>
+  <p class="ask">Then ask them back:<br><span class="go">"What did you want at my age?"</span></p>
+  <div class="foot"><span class="url">1000-lives.vercel.app</span><span class="free">Free · no sign-up</span></div>
+</section>
+
+<!-- og: link preview for the landing page -->
+<section class="c og" id="og">
+  <div class="brand"><span class="bullet">1K</span>1000 Lives</div>
+  <h1>So… what's next? Run it 1,000 times before they ask once.</h1>
+  <p class="sub">Free. No sign-up. Two minutes.</p>
+</section>
+
+<script>
+const id=(location.hash||'#c1').slice(1);
+document.getElementById(id).classList.add('on');
+
+// Seeded random so re-renders match.
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+
+const sc=document.getElementById('scatter');
+if(sc){
+  const g=sc.getContext('2d'),W=sc.width,H=sc.height,ml=90,mb=70,mt=20,mr=20;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const X=v=>ml+(v+150)/400*(W-ml-mr),Y=v=>mt+(100-v)/100*(H-mt-mb);
+  g.strokeStyle=css('--track');g.lineWidth=2;g.fillStyle=css('--muted');g.font='500 30px DM Mono, monospace';
+  for(const v of [0,25,50,75,100]){g.beginPath();g.moveTo(ml,Y(v));g.lineTo(W-mr,Y(v));g.stroke();g.fillText(String(v),20,Y(v)+10)}
+  g.fillText('↑ Joy',ml+12,mt+40);g.textAlign='right';g.fillText('Savings at year 5 →',W-mr,H-mb+50);
+  const kinds=[['--job',0.45,40,78,60,11],['--gap',0.33,-30,84,45,9],['--study',0.22,-70,70,55,12]];
+  for(let i=0;i<1000;i++){
+    const r=rnd();let k=kinds[0];if(r>0.45)k=kinds[1];if(r>0.78)k=kinds[2];
+    const x=k[2]+gauss()*k[4],y=Math.max(18,Math.min(100,k[3]+gauss()*k[5]));
+    g.globalAlpha=.62;g.fillStyle=css(k[0]);g.beginPath();g.arc(X(x),Y(y),8,0,7);g.fill();
+  }
+}
+
+const rs=document.getElementById('routes');
+if(rs){
+  const lines=[
+    ['Life 112','Gap year, then teaching',[['gap','LIS'],['job','LIS'],['job','LIS'],['study','LON'],['job','NYC']]],
+    ['Life 487','Big Tech, then a reset',[['job','SFO'],['job','SFO'],['gap','TYO'],['study','BER'],['study','BER']]],
+    ['Life 903','School to founder',[['study','LON'],['job','LON'],['job','SIN'],['job','SIN'],['job','MEX']]],
+  ];
+  const col={job:'var(--job)',gap:'var(--gap)',study:'var(--study)'};
+  const xs=[260,420,580,740,880];let s='';
+  lines.forEach(([n,sub,stops],r)=>{
+    const y=70+r*170;
+    s+=`<text x="0" y="${y-4}" fill="var(--ink)" font-family="Bricolage Grotesque" font-weight="700" font-size="34">${n}</text>`;
+    s+=`<text x="0" y="${y+30}" fill="var(--muted)" font-family="Instrument Sans" font-size="22">${sub}</text>`;
+    stops.forEach(([k],i)=>{const x1=i?xs[i]-80:xs[0]-40,x2=i===4?xs[4]+20:xs[i]+80;s+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col[k]}" stroke-width="18" stroke-linecap="round"/>`});
+    stops.forEach(([k,c],i)=>{const x=xs[i],moved=i&&stops[i-1][1]!==c;
+      s+=moved?`<rect x="${x-24}" y="${y-16}" width="48" height="32" rx="16" fill="var(--board)" stroke="var(--ink)" stroke-width="5"/>`:`<circle cx="${x}" cy="${y}" r="15" fill="var(--board)" stroke="var(--ink)" stroke-width="5"/>`;
+      s+=`<text x="${x}" y="${y-30}" text-anchor="middle" fill="var(--ink)" font-family="DM Mono" font-weight="500" font-size="24">${c}</text>`});
+  });
+  rs.innerHTML=s;
+}
+</script>
+</html>
